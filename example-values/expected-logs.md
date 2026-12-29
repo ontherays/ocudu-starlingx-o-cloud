@@ -1,6 +1,6 @@
 # Expected logs
 
-These are the log lines of a good run on the tested system. The example values of this folder replace the site values in them: VF `0000:3b:02.0`, AMF `192.0.2.10`, gNB `192.0.2.20`, CU F1 `198.51.100.1`. The lines that the chart entrypoint writes start with the date and time, for example `[2026-10-21 08:29:39]`. This page leaves out the time stamp.
+These are the log lines of a good run on the tested system. The example values of this folder replace the site values in them: VF `0000:3b:02.0`, AMF `192.168.204.110`, gNB `192.168.204.120`, CU F1 `198.51.100.1`. The lines that the chart entrypoint writes start with the date and time, for example `[2026-10-21 08:29:39]`. This page leaves out the time stamp.
 
 ## Monolithic gNB
 
@@ -14,7 +14,7 @@ Command: `kubectl logs -n <NAMESPACE> $POD` ([10](../docs/10-deploy-monolithic.m
 [INFO] For BDF 0000:3b:02.0, keeping configured du_mac_addr
 Cell pci=1, bw=100 MHz, 4T4R, dl_arfcn=650000 (n78), dl_freq=3750 MHz, dl_ssb_arfcn=647328, ul_freq=3750 MHz
 ==== gNB started ===
-N2: Connection to AMF on 192.0.2.10:38412 completed
+N2: Connection to AMF on 192.168.204.110:38412 completed
 ```
 
 A few `dropped late` lines in the first 60 ms after `==== gNB started ===` are normal. On the tested system, eight lines came within 57 ms of the start, and no line came after them.
@@ -24,7 +24,7 @@ A few `dropped late` lines in the first 60 ms after `==== gNB started ===` are n
 Command: `kubectl logs -n <NAMESPACE> $CU` ([12](../docs/12-deploy-cu-du-and-cleanup.md)).
 
 ```text
-N2: Connection to AMF on 192.0.2.10:38412 completed
+N2: Connection to AMF on 192.168.204.110:38412 completed
 [NGAP    ] [I] "NG Setup Procedure" started...
 [NGAP    ] [I] Tx PDU: NGSetupRequest
 [NGAP    ] [I] Rx PDU: NGSetupResponse
@@ -67,7 +67,7 @@ Files: `/var/log/open5gs/amfd.log` and `/var/log/open5gs/smfd.log` on the core h
 When the gNB or the CU connects:
 
 ```text
-gNB-N2 accepted[192.0.2.20]:<port> in ng-path module
+gNB-N2 accepted[192.168.204.120]:<port> in ng-path module
 [Added] Number of gNBs is now 1
 ```
 

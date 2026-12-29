@@ -7,7 +7,7 @@ Install an Open5GS v2.8.0 5G core on a new server, with the files of [open5gs](.
 ## 2. Before you start
 
 - The core host runs CentOS Stream 9, as the tested core host did. For another distribution, follow the [Open5GS build guide](https://open5gs.org/open5gs/docs/guide/02-building-open5gs-from-sources/).
-- The core host has an address on the core network that the worker reaches. This address is `<AMF_IP>`, for N2 and for N3.
+- The core host has an address on the management network of the worker ([07](07-core-network.md)). This address is `<AMF_IP>`, for N2 and for N3.
 - `<N6_NIC>` is the core host NIC with the route to the internet.
 - You have the IMSI, K and OPc of your SIM.
 - A copy of this repository is on the core host.
@@ -114,7 +114,7 @@ All steps run on the core host as root.
    cp open5gs/all_open5gs.yaml /etc/open5gs/all_open5gs.yaml
    ```
 
-10. Open `/etc/open5gs/all_open5gs.yaml` in an editor. Replace `192.0.2.10` with `<AMF_IP>` on the `ngap` line and on the `gtpu` line.
+10. Open `/etc/open5gs/all_open5gs.yaml` in an editor. Replace `192.168.204.110` with `<AMF_IP>` on the `ngap` line and on the `gtpu` line.
 11. Check the configuration and set the SELinux labels.
 
     ```bash

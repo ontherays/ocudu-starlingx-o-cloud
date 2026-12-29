@@ -1,6 +1,6 @@
 # Example values
 
-Filled examples of every site file. The addresses come from the documentation ranges of RFC 5737, and the MAC addresses from the documentation range of RFC 7042. Do not use them on a real network. [tests/check-charts.sh](../tests/check-charts.sh) renders the charts with these files.
+Filled examples of every site file. The addresses come from the documentation ranges of RFC 5737, and the MAC addresses from the documentation range of RFC 7042. The core addresses are in the free part of the StarlingX default management subnet 192.168.204.0/24. Do not use them on a real network. [tests/check-charts.sh](../tests/check-charts.sh) renders the charts with these files.
 
 All files use the tested radio profile:
 
@@ -27,7 +27,7 @@ All files use the tested radio profile:
 | `<GNB_ID>` | `1` |
 | `<VF_PCI_ADDRESS>`, `<TIMING_CPU>` | `0000:3b:02.0`, `3` |
 | `<RU_MAC>`, `<DU_MAC>`, `<VLAN_ID>` | `00:00:5e:00:53:01`, `00:00:5e:00:53:02`, `10` |
-| `<AMF_IP>`, `<GNB_CORE_IP>`, `<CU_CORE_IP>`, `<CORE_PREFIX_LEN>` | `192.0.2.10`, `192.0.2.20`, `192.0.2.21`, `24` |
+| `<AMF_IP>`, `<GNB_CORE_IP>`, `<CU_CORE_IP>`, `<CORE_PREFIX_LEN>` | `192.168.204.110`, `192.168.204.120`, `192.168.204.121`, `24` |
 | `<CU_F1_IP>`, `<DU_F1_IP>`, `<F1_PREFIX_LEN>` | `198.51.100.1`, `198.51.100.2`, `24` |
 | `<CORE_NIC>` | `eno2` |
 

@@ -4,7 +4,7 @@
 
 # -- Pod annotations. The Multus annotation attaches the pod networks.
 podAnnotations:
-  k8s.v1.cni.cncf.io/networks: '[{"name":"ocudu-core-net","ips":["192.0.2.21/24"]},{"name":"ocudu-f1-net","ips":["198.51.100.1/24"]}]'
+  k8s.v1.cni.cncf.io/networks: '[{"name":"ocudu-core-net","ips":["192.168.204.121/24"]},{"name":"ocudu-f1-net","ips":["198.51.100.1/24"]}]'
 
 # -- Worker that runs the pod.
 nodeSelector:
@@ -16,8 +16,8 @@ config:
     gnb_id: 1
     cu_cp:
       amf:
-        addrs: 192.0.2.10
-        bind_addrs: 192.0.2.21
+        addrs: 192.168.204.110
+        bind_addrs: 192.168.204.121
         supported_tracking_areas:
           - tac: 1
             plmn_list:
@@ -30,7 +30,7 @@ config:
     cu_up:
       ngu:
         socket:
-          - bind_addr: 192.0.2.21
+          - bind_addr: 192.168.204.121
       f1u:
         socket:
           - bind_addr: 198.51.100.1

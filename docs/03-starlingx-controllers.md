@@ -11,7 +11,7 @@ Install StarlingX 11.0 on controller-0 and controller-1, as a duplex system with
 
 The steps come from the StarlingX 11.0 page [Install StarlingX Kubernetes on Virtual Standard with Controller Storage](https://docs.starlingx.io/r/stx.11.0/deploy_install_guides/release/virtual/controller_storage_install_kubernetes.html). The interface names enp7s1 (OAM) and enp7s2 (management) are the names in the virtual machines of the `virtual-deployment` scripts.
 
-Some bootstrap values cannot change after the install. Read [Ansible Bootstrap Configurations](https://docs.starlingx.io/r/stx.11.0/deploy_install_guides/release/ansible_bootstrap_configs.html) before step 4 if you need other subnets.
+`localhost.yml.example` narrows the management address pool to 192.168.204.2 to 192.168.204.99. The addresses 192.168.204.100 to 192.168.204.254 stay free for the core host and the pods ([07](07-core-network.md)). The management pool is an install-time-only value of the page [Ansible Bootstrap Configurations](https://docs.starlingx.io/r/stx.11.0/deploy_install_guides/release/ansible_bootstrap_configs.html). It cannot change after the install. Before the first unlock of controller-0, you can run the bootstrap again with new values.
 
 ## 3. Steps
 

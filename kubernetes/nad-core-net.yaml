@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Core network (N2 and N3): a macvlan interface on the worker NIC that reaches the 5G core.
+# Core network (N2 and N3): a macvlan interface on the management port of the worker (<CORE_NIC>).
 # The pod address comes from the "ips" field of the pod annotation.
 apiVersion: k8s.cni.cncf.io/v1
 kind: NetworkAttachmentDefinition

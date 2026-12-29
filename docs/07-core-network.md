@@ -6,7 +6,12 @@ Make sure that a running 5G core gives everything that the gNB or the CU and the
 
 ## 2. Before you start
 
-The gNB pod and the CU pod get an address on the core network from the NAD `ocudu-core-net` ([09](09-cluster-and-host-preparation.md)). The core must reach this address directly, and the pod must reach the AMF and the UPF.
+The gNB pod and the CU pod reach the core over the management network of the worker, as on the tested system. The NAD `ocudu-core-net` ([09](09-cluster-and-host-preparation.md)) gives each pod a macvlan interface on `<CORE_NIC>`, the management port of the worker, with a static address. The core host has an address on the same network.
+
+This path fits a lab. It does not separate the user traffic from the StarlingX management traffic.
+
+- The pod addresses and the core host address must be outside every StarlingX address pool. [03](03-starlingx-controllers.md) narrows the management pool, and [find-your-values](find-your-values.md#free-core-addresses) shows the check.
+- A separate worker port for N2 and N3 is an option, but the tested system did not use it. The StarlingX 11.0 page [Interface Provisioning](https://docs.starlingx.io/r/stx.11.0/node_management/kubernetes/node_interfaces/interface-provisioning.html) describes the interface setup. Use that port as `<CORE_NIC>`.
 
 ## 3. Steps
 

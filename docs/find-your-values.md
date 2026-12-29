@@ -1,6 +1,6 @@
 # Find your values
 
-The files of this repository use placeholders such as `<WORKER>`. Each placeholder has one meaning everywhere. The example values in [example-values](../example-values/README.md) come from documentation address and MAC ranges (RFC 5737 and RFC 7042). Do not use them on a real network.
+The files of this repository use placeholders such as `<WORKER>`. Each placeholder has one meaning everywhere. The example values in [example-values](../example-values/README.md) come from documentation address and MAC ranges (RFC 5737 and RFC 7042). The core addresses are in the free part of the StarlingX default management subnet 192.168.204.0/24 ([03](03-starlingx-controllers.md)). Do not use the example values on a real network.
 
 Keep site values out of this repository. The [.gitignore](../.gitignore) file blocks `*-private.yaml`, `*.env` and SIM value files.
 
@@ -16,12 +16,12 @@ Keep site values out of this repository. The [.gitignore](../.gitignore) file bl
 | `<RU_MAC>` | MAC address of the RU fronthaul port | `00:00:5e:00:53:01` | The RU label or manual, or `get-config --source running` on the RU M-plane ([06](06-radio-unit.md)) |
 | `<DU_MAC>` | MAC address that the RU sends uplink frames to | `00:00:5e:00:53:02` | Choose a unicast MAC that no other device on the fronthaul VLAN uses. The RU and the gNB or DU must use the same value |
 | `<VLAN_ID>` | Fronthaul VLAN of the C-plane and the U-plane | `10` | The VLAN that the fronthaul switch port and the RU use |
-| `<AMF_IP>` | N2 address of the AMF | `192.0.2.10` | `cat /proc/net/sctp/eps` on the core host. The AMF line has LPORT 38412 |
-| `<GNB_CORE_IP>` | Core network address of the monolithic gNB pod | `192.0.2.20` | See [free core addresses](#free-core-addresses) below |
-| `<CU_CORE_IP>` | Core network address of the CU pod | `192.0.2.21` | See [free core addresses](#free-core-addresses) below |
-| `<CORE_PREFIX_LEN>` | Prefix length of the core subnet | `24` | `ip -br addr` on the core host |
-| `<CORE_NIC>` | Worker NIC that reaches the core network | `eno2` | `ip -br addr` on the worker, and `system host-if-list <WORKER>` on controller-0 |
-| `<AMF_SUBNET>`, `<CORE_GATEWAY_IP>` | Only when the AMF is in another subnet: that subnet and the gateway to it | `203.0.113.0/24`, `192.0.2.1` | `ip route` on the core host |
+| `<AMF_IP>` | N2 address of the AMF | `192.168.204.110` | `cat /proc/net/sctp/eps` on the core host. The AMF line has LPORT 38412 |
+| `<GNB_CORE_IP>` | Core network address of the monolithic gNB pod | `192.168.204.120` | See [free core addresses](#free-core-addresses) below |
+| `<CU_CORE_IP>` | Core network address of the CU pod | `192.168.204.121` | See [free core addresses](#free-core-addresses) below |
+| `<CORE_PREFIX_LEN>` | Prefix length of the management subnet | `24` | `management_subnet` in `localhost.yml` ([03](03-starlingx-controllers.md)) |
+| `<CORE_NIC>` | Worker NIC for N2 and N3: the management port of the worker ([07](07-core-network.md)) | `eno2` | The port of the interface `mgmt0` in `system host-if-list <WORKER>` on controller-0 |
+| `<AMF_SUBNET>`, `<CORE_GATEWAY_IP>` | Only when the AMF is in another subnet: that subnet and the gateway to it | `203.0.113.0/24`, `192.168.204.100` | `ip route` on the core host |
 | `<CU_F1_IP>`, `<DU_F1_IP>` | F1 addresses of the CU and the DU | `198.51.100.1`, `198.51.100.2` | Any private subnet that `ip route` on the worker does not show |
 | `<F1_PREFIX_LEN>` | Prefix length of the F1 subnet | `24` | Your choice of F1 subnet |
 | `<GNB_ID>` | gNB identifier. The CU and the DU must use the same value | `1` | Choose it |
@@ -30,7 +30,7 @@ Keep site values out of this repository. The [.gitignore](../.gitignore) file bl
 | `<ID>` | StarlingX host id of a new host | `3` | `system host-list` on controller-0 ([04](04-worker-node.md)) |
 | `<STX_LIBVIRT_DIR>` | Folder of `setup_network.sh` on the KVM host | `/root/virtual-deployment/libvirt` | The folder where you cloned `virtual-deployment` ([02](02-kvm-host-and-bridges.md)) |
 | `<ADMIN_PASSWORD>`, `<SYSADMIN_PASSWORD>` | StarlingX passwords | none | Choose them. Never write them into a file of this repository |
-| `<CORE_HOST_NIC>` | Core host NIC on the core network | `eth0` | `ip -br addr` on the core host |
+| `<CORE_HOST_NIC>` | Core host NIC on the management network of the worker | `eth0` | `ip -br addr` on the core host |
 | `<N6_NIC>` | Core host NIC with the route to the internet | `eth1` | `ip route show default` on the core host |
 | `<IMSI>` | IMSI of the test SIM | none | The SIM data sheet. K and OPc come with it |
 | `<UE_IP>` | Address of the phone in the UE pool 10.45.0.0/16 | `10.45.0.2` | The SMF log line `UE SUPI[...] DNN[internet] IPv4[...]` ([11](11-attach-and-data-test.md)) |
@@ -60,7 +60,7 @@ kubectl exec -n <NAMESPACE> $POD -- env | grep PCIDEVICE_INTEL_COM_PCI_SRIOV_NET
 
 ## Free core addresses
 
-The gNB pod and the CU pod need an address on the core subnet that no host and no StarlingX pool uses.
+The gNB pod and the CU pod need an address in the management subnet that no host and no StarlingX pool uses. With `localhost.yml.example`, the free addresses are 192.168.204.100 to 192.168.204.254.
 
 ```bash
 # On the core host.

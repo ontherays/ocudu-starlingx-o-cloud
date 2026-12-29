@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Sukchan Lee and the Open5GS contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Open5GS v2.8.0, 5G core only. Made from configs/sample.yaml.in of the Open5GS source.
-# Replace 192.0.2.10 with the core address that the gNB reaches (N2 and N3).
+# Replace 192.168.204.110 with the core address that the gNB reaches (N2 and N3).
 
 db_uri: mongodb://localhost/open5gs
 
@@ -86,7 +86,7 @@ amf:
         - uri: http://127.0.0.200:7777
   ngap:
     server:
-      - address: 192.0.2.10
+      - address: 192.168.204.110
   metrics:
     server:
       - address: 127.0.0.5
@@ -125,7 +125,7 @@ upf:
       - address: 127.0.0.7
   gtpu:
     server:
-      - address: 192.0.2.10
+      - address: 192.168.204.110
   session:
     - subnet: 10.45.0.0/16
       gateway: 10.45.0.1

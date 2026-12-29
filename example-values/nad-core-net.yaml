@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Example core network (N2 and N3) for the worker NIC eno2.
+# Example core network (N2 and N3) on the worker management port eno2.
 # The pod address comes from the "ips" field of the pod annotation.
 apiVersion: k8s.cni.cncf.io/v1
 kind: NetworkAttachmentDefinition
@@ -7,5 +7,5 @@ metadata:
   name: ocudu-core-net
   namespace: ocudu
 spec:
-  # If the AMF is in another subnet, add this to "ipam": "routes":[{"dst":"203.0.113.0/24","gw":"192.0.2.1"}]
+  # If the AMF is in another subnet, add this to "ipam": "routes":[{"dst":"203.0.113.0/24","gw":"192.168.204.100"}]
   config: '{ "cniVersion":"0.3.1", "type":"macvlan", "master":"eno2", "mode":"bridge", "ipam":{ "type":"static" } }'

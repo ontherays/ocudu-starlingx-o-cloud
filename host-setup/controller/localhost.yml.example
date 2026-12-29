@@ -11,6 +11,12 @@ external_oam_gateway_address: 10.10.10.1
 external_oam_floating_address: 10.10.10.2
 external_oam_node_0_address: 10.10.10.3
 external_oam_node_1_address: 10.10.10.4
+# Management network: the StarlingX default subnet. StarlingX gives host addresses only from this range.
+# 192.168.204.100 to 192.168.204.254 stay free for the core host and the pod core addresses.
+# These values cannot change after the install.
+management_subnet: 192.168.204.0/24
+management_start_address: 192.168.204.2
+management_end_address: 192.168.204.99
 admin_username: admin
 admin_password: <ADMIN_PASSWORD>
 ansible_become_pass: <SYSADMIN_PASSWORD>

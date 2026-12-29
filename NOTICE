@@ -43,7 +43,7 @@ open5gs/all_open5gs.yaml
   Changes in this repository:
   - Removed: the test block, the 4G functions (mme, sgwc, sgwu, hss, pcrf),
     the IPv6 UE subnet and the IPv6 DNS servers.
-  - PLMN 001/01. N2 and N3 on the example address 192.0.2.10.
+  - PLMN 001/01. N2 and N3 on the example address 192.168.204.110.
   - Build paths replaced by the install paths under /usr/local.
 
 OCUDU, the gNB software in the container images, is a project of

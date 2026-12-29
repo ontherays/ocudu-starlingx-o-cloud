@@ -16,10 +16,10 @@ You need the items in this table. The tested model is the model that ran this gu
 | RU | Pegatron PR1450-78E (band n78, 4T4R) | Sends and receives the radio signal |
 | Fronthaul switch | A switch that carries the fronthaul VLAN with an MTU of 9216 | Connects the worker and the RU |
 | PTP grandmaster | A clock that the worker and the RU reach on the fronthaul network | Gives one time base to the worker and the RU |
-| Core host | A server that runs the 5G core ([07](07-core-network.md)) | Registers the phone and carries its data |
+| Core host | A server that runs the 5G core and has an address on the management network ([07](07-core-network.md)) | Registers the phone and carries its data |
 | Phone and SIM | A 5G standalone phone with band n78, and a SIM with PLMN 00101 | The test user equipment |
 
-The KVM host needs two NICs. The first NIC gives internet access. The second NIC connects to the management port of the worker, because the worker installs over this link by PXE.
+The KVM host needs two NICs. The first NIC gives internet access. The second NIC connects to the management port of the worker, because the worker installs over this link by PXE. The management port of the worker also carries N2 and N3 to the core host.
 
 ## 3. Steps
 
@@ -42,7 +42,7 @@ The KVM host needs two NICs. The first NIC gives internet access. The second NIC
 2. Remove all partitions from every disk of the worker. Old partition tables cause install failures.
 3. Connect the second NIC of the KVM host to the management port of the worker.
 4. Connect the fronthaul NIC of the worker and the RU to the fronthaul switch.
-5. Connect a worker NIC (`<CORE_NIC>`) to the network of the 5G core.
+5. Give the core host a link to the management network. On the tested system, the KVM host also ran the core. A separate core host can use a third KVM host NIC in stxbr2 ([02](02-kvm-host-and-bridges.md)).
 6. Connect the M-plane host of [06](06-radio-unit.md) to a network that reaches the M-plane address of the RU.
 7. Record the CPU layout of the worker. Section 4 tells you how to adapt it to another CPU.
 

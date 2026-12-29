@@ -43,7 +43,7 @@ Keep site files out of git. The [.gitignore](../.gitignore) file ignores each fi
    | Object | Type | Used by |
    |---|---|---|
    | `<NAMESPACE>` | Namespace with Pod Security Admission level `privileged` | All OCUDU pods. The gNB pod is privileged |
-   | `ocudu-core-net` | macvlan on `<CORE_NIC>`, static addresses | The gNB pod and the CU pod, for N2 and N3 |
+   | `ocudu-core-net` | macvlan on `<CORE_NIC>`, the management port of the worker, static addresses | The gNB pod and the CU pod, for N2 and N3 |
    | `ocudu-f1-net` | Linux bridge `ocudu-f1-br` on the worker, static addresses | The CU pod and the DU pod, for F1. Both pods must run on the same worker |
 
 4. Optional: do this step if the images are in another registry. Set `image.repository` in each values file to the image path there. If the registry needs a login, create a pull secret. The command is on the Kubernetes page [Pull an Image from a Private Registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/). Then set `imagePullSecrets` to `[{name: <PULL_SECRET>}]` in each values file.
