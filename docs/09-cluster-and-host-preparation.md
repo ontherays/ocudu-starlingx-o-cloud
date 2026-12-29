@@ -107,8 +107,10 @@ Keep site files out of git. The [.gitignore](../.gitignore) file ignores each fi
     helm lint charts/ocudu-cu -f cu-values-private.yaml
     helm lint charts/ocudu-du -f du-values-private.yaml
     # Find example values and placeholders that are left in your files. Expected: no output.
-    grep -nE '192\.0\.2\.|198\.51\.100\.|203\.0\.113\.|00:00:5[eE]:00:53:|<[A-Z0-9_]+>' *-private.yaml
+    grep -nE '192\.168\.204\.1(00|10|20|21)\b|198\.51\.100\.|203\.0\.113\.|00:00:5[eE]:00:53:|0000:3b:02\.0|\beno2\b|<[A-Z0-9_]+>' *-private.yaml
     ```
+
+    If a line shows a value that is also your site value, for example the VF address, keep it.
 
 12. Copy your gNB or DU values file to the M-plane host. Compare it with the filled RU files of [06](06-radio-unit.md).
 
