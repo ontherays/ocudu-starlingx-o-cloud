@@ -62,8 +62,8 @@ sequenceDiagram
 
    ```bash
    # On controller-0, as sysadmin.
-   # Expected: the Cell line at 3750 MHz, "==== gNB started ===" and "N2: Connection to AMF on <AMF_IP>:38412 completed".
-   kubectl logs -n <NAMESPACE> $POD | grep -iE "Cell pci=|==== gNB started|Connection to AMF"
+   # Expected: the Cell line at 3750 MHz, "Connected to AMF" and "==== gNB started ===".
+   kubectl logs -n <NAMESPACE> $POD | grep -iE "Cell pci=|Connected to AMF|==== gNB started"
    ```
 
 5. Check the fronthaul timing.

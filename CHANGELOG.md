@@ -15,3 +15,4 @@ First public version.
 - Radio unit M-plane templates and their check script.
 - Example values and expected logs.
 - Chart check script `tests/check-charts.sh`.
+- Live test on 2026-12-29: the monolithic gNB and the CU and DU pair ran one time each with the public images on StarlingX 10.0.

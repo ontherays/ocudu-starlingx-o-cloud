@@ -59,8 +59,8 @@ sequenceDiagram
    ```bash
    # On controller-0, as sysadmin.
    CU=$(kubectl get pods -n <NAMESPACE> --no-headers -o custom-columns=:metadata.name | grep ocudu-cu)
-   # Expected: the N2 line, "NG Setup Procedure" finished successfully, and "E1AP CU-UP Setup Procedure" finalized.
-   kubectl logs -n <NAMESPACE> $CU | grep -E "Connection to AMF|NG Setup|E1Setup|E1AP CU-UP Setup"
+   # Expected: "Connected to AMF", "NG Setup Procedure" finished successfully, and "E1AP CU-UP Setup Procedure" finalized.
+   kubectl logs -n <NAMESPACE> $CU | grep -E "Connected to AMF|NG Setup|E1Setup|E1AP CU-UP Setup"
    ```
 
 4. Install the DU.

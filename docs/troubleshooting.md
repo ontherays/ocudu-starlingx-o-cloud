@@ -40,7 +40,7 @@ The pod shows `ErrImagePull` or `ImagePullBackOff`.
 
 ## No N2 connection
 
-The cell starts, but the log never shows `N2: Connection to AMF on <AMF_IP>:38412 completed`.
+The cell starts, but the log never shows `Connected to AMF`.
 
 1. Check that the NAD exists.
 

@@ -49,7 +49,7 @@ ss -lnup | grep -E ':2152|:8805'
 | Symptom | Cause | Action |
 |---|---|---|
 | No LPORT 38412 line | The AMF does not run, or the sctp kernel module is not loaded | Check the AMF log. For Open5GS, see [the optional guide](optional-open5gs-from-scratch.md) |
-| The gNB log never shows `N2: Connection to AMF ... completed` | No route between the pod address and `<AMF_IP>` | See [troubleshooting](troubleshooting.md) |
+| The gNB log never shows `Connected to AMF` | No route between the pod address and `<AMF_IP>` | See [troubleshooting](troubleshooting.md) |
 
 ## 6. Next
 

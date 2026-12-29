@@ -57,7 +57,7 @@ This guide is for StarlingX 11.0 and follows the 11.0 documentation, but the tes
 | Radio unit | Pegatron PR1450-78E |
 | 5G core | Open5GS v2.8.0 |
 
-On 2026-12-29, the tested worker pulled the public image `gnb-dpdk:ubuntu-24.04-avx2-20261113_690d1c25-stable` from `registry.gitlab.com`. The public images have not run on the tested system yet.
+On 2026-12-29, the tested system ran the charts of this repository with the public images, tag `ubuntu-24.04-avx2-20261113_690d1c25-stable`, on StarlingX 10.0. It ran each deployment one time: the monolithic gNB (`gnb-dpdk`), and the CU and DU pair (`cu`, `du-dpdk`). In both runs, the phone attached, `ping` had 0% packet loss, and `iperf3` ended with `iperf Done.` in both directions.
 
 ## Install order
 
