@@ -54,7 +54,7 @@ Keep site files out of git. The [.gitignore](../.gitignore) file ignores each fi
    kubectl create secret docker-registry <PULL_SECRET> --docker-server=<REGISTRY> --docker-username=<REGISTRY_USER> --docker-password=<REGISTRY_PASSWORD> --docker-email=<REGISTRY_EMAIL> -n <NAMESPACE>
    ```
 
-5. On worker-0, let the pods open the VFIO devices. The rule is the same line as [99-vfio.rules](../host-setup/worker/99-vfio.rules). Without it, the gNB log shows `EAL: Cannot open /dev/vfio/<n>: Permission denied`.
+5. On worker-0, let the pods open the VFIO devices. The rule is the same line as [99-vfio.rules](../host-setup/worker/99-vfio.rules). Without it, the gNB log shows `EAL: Cannot open /dev/vfio/<n>: Permission denied`. The ocudu-gnb changelog names the containerd setting `device_ownership_from_security_context` as a requirement. On the tested system, this udev rule replaces it.
 
    ```bash
    # On worker-0, as sysadmin.
