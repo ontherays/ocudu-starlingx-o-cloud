@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Bootstrap overrides for controller-0. Copy this file to /home/sysadmin/localhost.yml.
+# The OAM addresses are the defaults of the StarlingX virtual deployment scripts.
+# Replace each <...> value. Keep the edited file out of version control.
+system_mode: duplex
+dns_servers:
+  - 8.8.8.8
+  - 8.8.4.4
+external_oam_subnet: 10.10.10.0/24
+external_oam_gateway_address: 10.10.10.1
+external_oam_floating_address: 10.10.10.2
+external_oam_node_0_address: 10.10.10.3
+external_oam_node_1_address: 10.10.10.4
+admin_username: admin
+admin_password: <ADMIN_PASSWORD>
+ansible_become_pass: <SYSADMIN_PASSWORD>
