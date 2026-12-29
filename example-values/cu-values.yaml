@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# Example override for charts/ocudu-cu.
+# Replace each example value with the value of your site.
+
+# -- Pod annotations. The Multus annotation attaches the pod networks.
+podAnnotations:
+  k8s.v1.cni.cncf.io/networks: '[{"name":"ocudu-core-net","ips":["192.0.2.21/24"]},{"name":"ocudu-f1-net","ips":["198.51.100.1/24"]}]'
+
+# -- Worker that runs the pod.
+nodeSelector:
+  kubernetes.io/hostname: worker-0
+
+# -- OCUDU configuration file.
+config:
+  cu-config.yml: |-
+    gnb_id: 1
+    cu_cp:
+      amf:
+        addrs: 192.0.2.10
+        bind_addrs: 192.0.2.21
+        supported_tracking_areas:
+          - tac: 1
+            plmn_list:
+              - plmn: "00101"
+                tai_slice_support_list:
+                  - sst: 1
+      f1ap:
+        bind_addrs: 198.51.100.1
+
+    cu_up:
+      ngu:
+        socket:
+          - bind_addr: 192.0.2.21
+      f1u:
+        socket:
+          - bind_addr: 198.51.100.1
+
+    log:
+      filename: stdout
+      all_level: warning
+      rrc_level: info
+      ngap_level: info
+      f1ap_level: info
+      e1ap_level: info
+
+    metrics:
+      enable_json: false
+      enable_log: false
+
+    pcap:
+      ngap_enable: false
+      ngap_filename: /var/log/ocudu/cu_ngap.pcap

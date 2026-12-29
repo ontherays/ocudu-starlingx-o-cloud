@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: Apache-2.0
+# Example override for charts/ocudu-du.
+# Replace each example value with the value of your site.
+
+# -- Pod annotations. The Multus annotation attaches the pod networks.
+podAnnotations:
+  k8s.v1.cni.cncf.io/networks: '[{"name":"ocudu-f1-net","ips":["198.51.100.2/24"]}]'
+
+# -- Worker that runs the pod.
+nodeSelector:
+  kubernetes.io/hostname: worker-0
+
+# -- CPU, memory, hugepages and the fronthaul VF of the container.
+resources:
+  limits:
+    intel.com/pci_sriov_net_fronthaul: '1'
+    windriver.com/isolcpus: '15'
+    memory: 16Gi
+    hugepages-1Gi: 10Gi
+    ephemeral-storage: 2Gi
+  requests:
+    intel.com/pci_sriov_net_fronthaul: '1'
+    windriver.com/isolcpus: '15'
+    memory: 16Gi
+    hugepages-1Gi: 10Gi
+    ephemeral-storage: 1Gi
+
+# -- OCUDU configuration file.
+config:
+  du-config.yml: |-
+    gnb_id: 1
+    f1ap:
+      addrs: 198.51.100.1
+      bind_addrs: 198.51.100.2
+    f1u:
+      socket:
+        - bind_addr: 198.51.100.2
+
+    hal:
+      # The entrypoint replaces the CPU list after @. Set -a to the fronthaul VF.
+      eal_args: "--lcores (0-13)@(3,5,7,9,11,13,15,17,19,21,23,25,27,29,31) -a 0000:3b:02.0 --file-prefix=gnb --log-level=lib.eal:error --log-level=pmd:error"
+
+    expert_execution:
+      affinities:
+        main_pool_pinning: mask
+        ofh:
+          # Use one of the isolated CPUs that the pod gets.
+          timing_cpu: "3"
+      threads:
+        main_pool:
+          nof_threads: 13
+          task_queue_size: 2048
+          backoff_period: 10
+
+    ru_ofh:
+      t1a_max_cp_dl: 470
+      t1a_min_cp_dl: 285
+      t1a_max_cp_ul: 429
+      t1a_min_cp_ul: 285
+      t1a_max_up: 350
+      t1a_min_up: 125
+      ta4_max: 180
+      ta4_min: 110
+      is_prach_cp_enabled: true
+      compr_method_ul: bfp
+      compr_bitwidth_ul: 9
+      compr_method_dl: bfp
+      compr_bitwidth_dl: 9
+      compr_method_prach: bfp
+      compr_bitwidth_prach: 9
+      enable_ul_static_compr_hdr: true
+      enable_dl_static_compr_hdr: true
+      ru_reference_level_dBFS: -20
+      subcarrier_rms_backoff_dB: 0
+      cells:
+        - network_interface: 0000:3b:02.0
+          ru_mac_addr: 00:00:5e:00:53:01
+          # Use the DU MAC that the RU is configured with.
+          du_mac_addr: 00:00:5e:00:53:02
+          vlan_tag_cp: 10
+          vlan_tag_up: 10
+          enable_promiscuous: true
+          check_link_status: false
+          prach_port_id: [4, 5, 6, 7]
+          dl_port_id: [0, 1, 2, 3]
+          ul_port_id: [0, 1, 2, 3]
+
+    cell_cfg:
+      dl_arfcn: 650000
+      band: 78
+      channel_bandwidth_MHz: 100
+      common_scs: 30
+      plmn: "00101"
+      tac: 1
+      pci: 1
+      nof_antennas_dl: 4
+      nof_antennas_ul: 4
+      prach:
+        prach_config_index: 148
+        prach_root_sequence_index: 65
+        zero_correlation_zone: 0
+        prach_frequency_start: 12
+      ssb:
+        ssb_block_power_dbm: -24
+      pdsch:
+        mcs_table: qam256
+        min_ue_mcs: 0
+        max_ue_mcs: 27
+        olla_cqi_inc_step: 0.1
+        olla_target_bler: 0.1
+        olla_max_cqi_offset: 4
+        max_rank: 4
+      pusch:
+        mcs_table: qam64
+        min_ue_mcs: 0
+        max_ue_mcs: 24
+      tdd_ul_dl_cfg:
+        dl_ul_tx_period: 10
+        nof_dl_slots: 7
+        nof_dl_symbols: 6
+        nof_ul_slots: 2
+        nof_ul_symbols: 4
+
+    log:
+      filename: stdout
+      all_level: warning
+      f1ap_level: info
+
+    metrics:
+      autostart_stdout_metrics: true
+      enable_json: false
+
+    remote_control:
+      bind_addr: 0.0.0.0
+      enabled: true
+      port: 8001
+
+    pcap:
+      mac_enable: false
+      mac_filename: /var/log/ocudu/du_mac.pcap
