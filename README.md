@@ -72,7 +72,7 @@ On 2026-12-29, the tested system ran the charts of this repository with the publ
 | [07. Core network](docs/07-core-network.md) | Core requirements met | AMF on SCTP port 38412 |
 | [08. Choose the image](docs/08-choose-image.md) | Image tag for the CPU | Tag chosen |
 | [09. Cluster and host preparation](docs/09-cluster-and-host-preparation.md) | Namespace, NADs, worker files, values files | `helm lint` passes, no example value left |
-| [10. Deploy the monolithic gNB](docs/10-deploy-monolithic.md) | Cell on air | N2 connection line in the log |
+| [10. Deploy the monolithic gNB](docs/10-deploy-monolithic.md) | Cell on air | `Connected to AMF` line in the log |
 | [11. Attach and data test](docs/11-attach-and-data-test.md) | Phone with data | ping and iperf3 pass |
 | [12. Deploy the CU and DU, and clean up](docs/12-deploy-cu-du-and-cleanup.md) | CU and DU pair | F1 Setup complete, test 11 passes |
 
