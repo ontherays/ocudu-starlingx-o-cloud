@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Install as /etc/systemd/system/n6-forwarding.service on the core host.
+[Unit]
+Description=N6 forwarding for the Open5GS UE pool
+Wants=network-online.target
+After=network-online.target open5gs-tun.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/n6-forwarding.sh
+
+[Install]
+WantedBy=multi-user.target

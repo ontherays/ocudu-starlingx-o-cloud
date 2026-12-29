@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Install as /etc/systemd/system/open5gs@.service on the core host.
+# One instance per network function, for example open5gs@amfd. Each one logs to /var/log/open5gs/<name>.log.
+[Unit]
+Description=Open5GS %i
+After=network-online.target mongod.service open5gs-tun.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/open5gs-%i -c /etc/open5gs/all_open5gs.yaml
+Restart=always
+RestartSec=2
+StandardOutput=append:/var/log/open5gs/%i.log
+StandardError=append:/var/log/open5gs/%i.log
+
+[Install]
+WantedBy=multi-user.target

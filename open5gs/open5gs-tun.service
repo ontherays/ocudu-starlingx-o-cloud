@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Install as /etc/systemd/system/open5gs-tun.service on the core host.
+# Creates ogstun, the tunnel interface of the UE pool 10.45.0.0/16, before the UPF starts.
+[Unit]
+Description=Open5GS UE tunnel ogstun
+Before=open5gs@upfd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/usr/sbin/ip tuntap add name ogstun mode tun
+ExecStart=-/usr/sbin/ip addr add 10.45.0.1/16 dev ogstun
+ExecStart=/usr/sbin/ip link set ogstun mtu 1400 txqueuelen 10000 up
+ExecStop=/usr/sbin/ip link del ogstun
+
+[Install]
+WantedBy=multi-user.target
