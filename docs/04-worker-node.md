@@ -47,7 +47,7 @@ The SR-IOV commands follow the StarlingX 11.0 pages [Provision SR-IOV interfaces
    ```
 
    Set `FH_NIC` at the top of the copy. If your grandmaster uses another PTP domain than 24, set `PTP_DOMAIN`. If your CPU differs from the tested CPU, also set the core and hugepage counts ([01](01-hardware-and-bios.md), section 4).
-8. Run the script. It prints each `system` command before it runs it. It stops at the first error.
+8. Run the script. It prints each `system` command before it runs it. It stops at the first error, and it skips each object that exists.
 
    ```bash
    # On controller-0, as sysadmin.
@@ -111,6 +111,7 @@ ip link show <FH_NIC>
 | Symptom | Cause | Action |
 |---|---|---|
 | No new host in `system host-list` | The worker does not reach stxbr2 | Check the cable and `bridge link` on the KVM host ([02](02-kvm-host-and-bridges.md)) |
+| The script stops at another `system` command | That command failed. The objects of the earlier steps exist | Correct the cause that the error names. Run `bash configure-worker.sh` again. Lines that start with `= skip` show the objects that exist |
 | The script stops with "worker-0 must be locked" | The worker is unlocked | Run `system host-lock worker-0`. Do not lock a worker that runs a gNB |
 | No ptp4l or phc2sys service after the unlock | `clock_synchronization` was `ntp` at the unlock | Run `system host-update worker-0 clock_synchronization=ptp`, then lock and unlock worker-0 |
 | The lock stops with "disabling-failed", and a `kube-sriov-cni` pod does not end | `multus` is missing from `/var/opt/cni/bin` on the worker | On worker-0, run `sudo cp -p /opt/cni/bin/multus /var/opt/cni/bin/multus`, then lock again |
