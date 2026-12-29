@@ -56,11 +56,12 @@ flowchart LR
 
 ## Tested with
 
-This guide applies to StarlingX 11.0. The table lists the versions of the tested system.
+This guide is for StarlingX 11.0 and follows the 11.0 documentation, but the tested system ran its configuration on StarlingX 10.0. Nobody has run the full guide on 11.0 yet. The table lists the versions of the tested system.
 
 | Component | Version or model |
 |---|---|
 | StarlingX | 10.0 (24.09) |
+| KVM host OS | CentOS Stream 9 |
 | Kubernetes | v1.29.2 |
 | Worker kernel | 6.6.0-1-rt |
 | OCUDU | commit 690d1c25fc |
@@ -68,6 +69,8 @@ This guide applies to StarlingX 11.0. The table lists the versions of the tested
 | Fronthaul NIC | Intel E810 |
 | Radio unit | Pegatron PR1450-78E |
 | 5G core | Open5GS v2.8.0 |
+
+On 2026-12-29, the tested worker pulled the public image `gnb-dpdk:ubuntu-24.04-avx2-20261113_690d1c25-stable` from `registry.gitlab.com`. The public images have not run on the tested system yet.
 
 ## Install order
 

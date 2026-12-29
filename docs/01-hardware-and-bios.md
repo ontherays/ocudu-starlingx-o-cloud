@@ -6,7 +6,7 @@ Prepare the servers, the radio, the cables and the BIOS settings that the next g
 
 ## 2. Before you start
 
-You need the items in this table. The tested model is the model that ran this guide. Another model can work, but you must adapt the values that this guide names.
+You need the items in this table. The tested model is the hardware of the system that this guide comes from. Another model can work, but you must adapt the values that this guide names.
 
 | Item | Tested model | Function |
 |---|---|---|
