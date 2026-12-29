@@ -10,7 +10,7 @@ Install an Open5GS v2.8.0 5G core on a new server, with the files of [open5gs](.
 - The core host has an address on the management network of the worker ([07](07-core-network.md)). This address is `<AMF_IP>`, for N2 and for N3.
 - `<N6_NIC>` is the core host NIC with the route to the internet.
 - You have the IMSI, K and OPc of your SIM.
-- A copy of this repository is on the core host.
+- A copy of this repository is on the core host. To get it, run `git clone https://github.com/ontherays/ocudu-starlingx-o-cloud.git` there. Without internet access, copy the folder from another host with `scp -r`.
 - firewalld is inactive, as on the tested core host. If it is active, it must pass SCTP port 38412, UDP port 2152 and the traffic of `ogstun`. The [firewalld documentation](https://firewalld.org/documentation/) gives the commands.
 
 The dnf commands are the commands of the tested core host. If dnf cannot find a package, enable the repository that has it.

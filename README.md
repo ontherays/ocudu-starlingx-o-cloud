@@ -1,4 +1,4 @@
-# OCUDU-starling-O-cloud
+# ocudu-starlingx-o-cloud
 
 A guide, Helm charts and host files to run the OCUDU 5G gNB with an O-RAN split 7.2x radio unit on a StarlingX cluster.
 
@@ -83,7 +83,10 @@ Optional: [Open5GS from scratch](docs/optional-open5gs-from-scratch.md) installs
 If your cluster and worker are ready (guides 01 to 09), these commands deploy the monolithic gNB.
 
 ```bash
-# On controller-0, as sysadmin, in the folder of this repository, after: source /etc/platform/openrc
+# On controller-0, as sysadmin, after: source /etc/platform/openrc
+# Get the files. Without internet access, copy the folder from another host with scp -r.
+git clone https://github.com/ontherays/ocudu-starlingx-o-cloud.git
+cd ocudu-starlingx-o-cloud
 # Copy the example values, then set your site values in the copy (docs/find-your-values.md).
 cp example-values/gnb-values.yaml gnb-values-private.yaml
 # Expected: "1 chart(s) linted, 0 chart(s) failed".
@@ -107,7 +110,7 @@ helm upgrade --install ocudu-gnb charts/ocudu-gnb -n <NAMESPACE> -f gnb-values-p
 
 ## Problems
 
-Start with [troubleshooting](docs/troubleshooting.md). If it does not solve the problem, open an issue in this repository. Give the StarlingX version, the chart version, the image tag and the log lines that differ from [expected-logs.md](example-values/expected-logs.md). Remove all site values, keys and passwords from the logs first. [CONTRIBUTING.md](CONTRIBUTING.md) gives the rules for changes, and [CHANGELOG.md](CHANGELOG.md) lists the versions.
+Start with [troubleshooting](docs/troubleshooting.md). If it does not solve the problem, open an issue on the [issues page](https://github.com/ontherays/ocudu-starlingx-o-cloud/issues). Give the StarlingX version, the chart version, the image tag and the log lines that differ from [expected-logs.md](example-values/expected-logs.md). Remove all site values, keys and passwords from the logs first. [CONTRIBUTING.md](CONTRIBUTING.md) gives the rules for changes, and [CHANGELOG.md](CHANGELOG.md) lists the versions.
 
 ## Licence and credits
 

@@ -3,7 +3,7 @@ version = 1
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 The OCUDU-starling-O-cloud authors"
+SPDX-FileCopyrightText = "2026 The ocudu-starlingx-o-cloud authors"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
@@ -15,7 +15,7 @@ SPDX-License-Identifier = "BSD-3-Clause-Open-MPI"
 [[annotations]]
 path = ["charts/README.md", "charts/ocudu-gnb/README.md", "charts/ocudu-cu/README.md", "charts/ocudu-du/README.md"]
 precedence = "override"
-SPDX-FileCopyrightText = "2026 The OCUDU-starling-O-cloud authors"
+SPDX-FileCopyrightText = "2026 The ocudu-starlingx-o-cloud authors"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]

@@ -17,7 +17,13 @@ Keep site files out of git. The [.gitignore](../.gitignore) file ignores each fi
 
 ## 3. Steps
 
-1. Copy this repository to controller-0, for example with `git clone` or `scp -r`.
+1. Clone this repository on controller-0. Without internet access, copy the folder from another host with `scp -r`.
+
+   ```bash
+   # On controller-0, as sysadmin. Expected: "Cloning into 'ocudu-starlingx-o-cloud'...".
+   git clone https://github.com/ontherays/ocudu-starlingx-o-cloud.git
+   ```
+
 2. Copy the files of [kubernetes](../kubernetes/README.md) to private copies, and replace each placeholder in the copies.
 
    ```bash

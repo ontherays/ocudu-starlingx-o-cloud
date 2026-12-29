@@ -9,7 +9,8 @@ Configure the RU over its M-plane, so that it uses the same carrier, MAC address
 - The worker is locked to the PTP grandmaster ([05](05-ptp-timing.md)).
 - The RU connects to the fronthaul switch, and it is in the same PTP domain (24).
 - You have the M-plane address `<RU_MPLANE_IP>`, the user `<RU_USER>` and its password from the RU vendor.
-- A Linux host in the M-plane network has `netopeer2-cli` from the [Netopeer2 project](https://github.com/CESNET/netopeer2), bash and python3 with PyYAML. A copy of this repository is on that host.
+- A Linux host in the M-plane network has `netopeer2-cli` from the [Netopeer2 project](https://github.com/CESNET/netopeer2), bash and python3 with PyYAML.
+- A copy of this repository is on the M-plane host. To get it, run `git clone https://github.com/ontherays/ocudu-starlingx-o-cloud.git` there. Without internet access, copy the folder from another host with `scp -r`.
 - You have the site values `<RU_MAC>`, `<DU_MAC>` and `<VLAN_ID>` ([find-your-values](find-your-values.md)).
 
 The RU console commands in this guide are the commands of the tested RU, a Pegatron PR1450-78E. Another RU has other commands. The M-plane steps use the O-RAN YANG modules `ietf-interfaces`, `o-ran-interfaces`, `o-ran-processing-element`, `o-ran-uplane-conf` and `o-ran-sync`.

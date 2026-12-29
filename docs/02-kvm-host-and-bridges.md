@@ -9,7 +9,7 @@ Prepare the KVM host, create the StarlingX bridges, and define the controller vi
 - The KVM host meets the requirements of the StarlingX 11.0 page [Prepare Host and Environment](https://docs.starlingx.io/r/stx.11.0/deploy_install_guides/release/virtual/controller_storage_environ.html). The page names Ubuntu 16.04 LTS 64-bit as the host operating system. Steps 1 and 2 are the apt commands of that page. The tested KVM host ran CentOS Stream 9, where these apt commands do not apply.
 - The KVM host has the BIOS settings of [01](01-hardware-and-bios.md).
 - The second NIC of the KVM host (`<KVM_MGMT_PORT>`) connects to the management port of the worker.
-- A copy of this repository is on the KVM host.
+- A copy of this repository is on the KVM host. Step 1 clones it. Without internet access, copy the folder from another host with `scp -r`.
 
 The scripts of the StarlingX `virtual-deployment` repository make four bridges, stxbr1 to stxbr4. This guide uses two of them.
 
@@ -22,7 +22,7 @@ Do not run `setup_configuration.sh` again after you install the controllers. It 
 
 ## 3. Steps
 
-1. Update the package lists and clone the StarlingX tools.
+1. Update the package lists, clone the StarlingX tools and clone this repository.
 
    ```bash
    # On the KVM host, as root.
@@ -32,6 +32,8 @@ Do not run `setup_configuration.sh` again after you install the controllers. It 
    apt-get install -y git
    cd $HOME
    git clone https://opendev.org/starlingx/virtual-deployment.git
+   # Clone this repository. Expected: "Cloning into 'ocudu-starlingx-o-cloud'...".
+   git clone https://github.com/ontherays/ocudu-starlingx-o-cloud.git
    ```
 
 > **Warning:** `ufw disable` turns off the firewall of the KVM host and opens all its ports. Do step 2 only on a protected network.

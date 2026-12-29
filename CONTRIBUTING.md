@@ -1,6 +1,6 @@
 # Contributing
 
-Open an issue before a large change, so that the change fits the guide.
+Open an issue on the [issues page](https://github.com/ontherays/ocudu-starlingx-o-cloud/issues) before a large change, so that the change fits the guide.
 
 ## Rules for each change
 
