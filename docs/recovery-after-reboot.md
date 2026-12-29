@@ -4,7 +4,7 @@ Use this page after a reboot of one host. Each section lists what comes back wit
 
 | Host | Comes back without help | Check |
 |---|---|---|
-| KVM host | The bridges and the controller VMs, through `stx-vms-up.service` | Section 1 |
+| KVM host | The bridges, the KVM host ports in stxbr2 and the controller VMs, through `stx-vms-up.service` | Section 1 |
 | Worker | The StarlingX configuration, PTP, the VF trust through `fh-vf-trust.service`, and the gNB or DU pod | Section 2 |
 | PTP grandmaster or fronthaul switch | Nothing on the worker | [05](05-ptp-timing.md), section 5 |
 | RU | Its saved settings only | Section 3 |
@@ -22,12 +22,12 @@ virsh list --all
 bridge link | grep <KVM_MGMT_PORT>
 ```
 
-If the worker port is not in stxbr2, add it again.
+If the worker port is not in stxbr2, check `KVM_MGMT_PORT` in `/usr/local/sbin/stx-vms-up.sh`. Then add the port again.
 
 ```bash
 # On the KVM host, as root.
-# Activate the bridge port profile of 02 step 8. Expected: "Connection successfully activated".
-nmcli con up stxbr2-<KVM_MGMT_PORT>
+# Add the port to stxbr2 and set it up. Expected: no output.
+ip link set <KVM_MGMT_PORT> master stxbr2 up
 ```
 
 Then wait until `system host-list` on controller-0 shows each host as available.

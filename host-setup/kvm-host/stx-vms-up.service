@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Install as /etc/systemd/system/stx-vms-up.service on the KVM host.
+# On a host without libvirtd.service, for example CentOS Stream 9, use virtqemud.socket in After= and Requires=.
 [Unit]
 Description=Create the StarlingX bridges and start the controller VMs
 Wants=network-online.target

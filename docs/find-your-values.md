@@ -26,7 +26,7 @@ Keep site values out of this repository. The [.gitignore](../.gitignore) file bl
 | `<F1_PREFIX_LEN>` | Prefix length of the F1 subnet | `24` | Your choice of F1 subnet |
 | `<GNB_ID>` | gNB identifier. The CU and the DU must use the same value | `1` | Choose it |
 | `<TIMING_CPU>` | CPU of the fronthaul timing thread. It must be an isolated CPU | `3` | See [isolated CPUs](#isolated-cpus) below |
-| `<KVM_MGMT_PORT>` | KVM host NIC that connects to the management port of the worker | `eno3` | `ip -br link` on the KVM host |
+| `<KVM_MGMT_PORT>` | KVM host NIC in stxbr2 that connects to the management port of the worker. `stx-vms-up.sh` adds it to stxbr2 at each boot | `eno3` | `ip -br link` on the KVM host |
 | `<ID>` | StarlingX host id of a new host | `3` | `system host-list` on controller-0 ([04](04-worker-node.md)) |
 | `<STX_LIBVIRT_DIR>` | Folder of `setup_network.sh` on the KVM host | `/root/virtual-deployment/libvirt` | The folder where you cloned `virtual-deployment` ([02](02-kvm-host-and-bridges.md)) |
 | `<ADMIN_PASSWORD>`, `<SYSADMIN_PASSWORD>` | StarlingX passwords | none | Choose them. Never write them into a file of this repository |
