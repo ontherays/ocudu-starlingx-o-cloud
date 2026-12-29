@@ -1,0 +1,10 @@
+# Secrets and site data. Do not commit them.
+*.env
+*kubeconfig*
+*.key
+*.pem
+*-private.yaml
+# SIM values: IMSI, K and OPc
+sim-values*
+!sim-values.example.*
+subscribers*.csv
