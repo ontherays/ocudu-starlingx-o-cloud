@@ -110,7 +110,7 @@ helm upgrade --install ocudu-gnb charts/ocudu-gnb -n <NAMESPACE> -f gnb-values-p
 
 ## Problems
 
-Start with [troubleshooting](docs/troubleshooting.md). If it does not solve the problem, open an issue on the [issues page](https://github.com/ontherays/ocudu-starlingx-o-cloud/issues). Give the StarlingX version, the chart version, the image tag and the log lines that differ from [expected-logs.md](example-values/expected-logs.md). Remove all site values, keys and passwords from the logs first. [CONTRIBUTING.md](CONTRIBUTING.md) gives the rules for changes, and [CHANGELOG.md](CHANGELOG.md) lists the versions.
+Start with [troubleshooting](docs/troubleshooting.md). If it does not solve the problem, open an issue on the [issues page](https://github.com/ontherays/ocudu-starlingx-o-cloud/issues). Give the StarlingX version, the chart version, the image tag and the log lines that differ from [expected-logs.md](example-values/expected-logs.md). Remove all site values, keys and passwords from the logs first. [CHANGELOG.md](CHANGELOG.md) lists the versions.
 
 ## Licence and credits
 
