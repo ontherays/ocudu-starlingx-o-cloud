@@ -10,7 +10,7 @@ RU_MAC="<RU_MAC>"            # MAC of the RU fronthaul port
 DU_MAC="<DU_MAC>"            # MAC that the RU sends uplink to; du_mac_addr of the gNB or DU
 VLAN_ID="<VLAN_ID>"          # fronthaul VLAN of the C-plane and the U-plane
 CENTER_FREQ_HZ=3750000000    # carrier centre; equals dl_arfcn 650000
-TX_GAIN_DB=24.0
+TX_GAIN_DB="<TX_GAIN_DB>"     # TX gain of each carrier in dB. No default. 24.0 was tested on the PR1450-78E in a shield box
 # Names that the RU defines. These are the names on the tested RU.
 RU_PORT_INTERFACE="fm1-mac9"
 RU_CUPLANE_INTERFACE="cuplane"
@@ -25,8 +25,12 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 OUT_DIR="${OUT_DIR:-$DIR/out}"
 VALUES_FILE="${1:-}"
 
-if [[ "$RU_MAC$DU_MAC$VLAN_ID" == *"<"* ]]; then
-    echo "Set RU_MAC, DU_MAC and VLAN_ID at the top of $0." >&2
+if [[ "$RU_MAC$DU_MAC$VLAN_ID$TX_GAIN_DB" == *"<"* ]]; then
+    echo "Set RU_MAC, DU_MAC, VLAN_ID and TX_GAIN_DB at the top of $0." >&2
+    exit 1
+fi
+if ! [[ "$TX_GAIN_DB" =~ ^-?[0-9]+(\.[0-9]+)?$ ]]; then
+    echo "TX_GAIN_DB must be a number of dB, for example 10.0." >&2
     exit 1
 fi
 

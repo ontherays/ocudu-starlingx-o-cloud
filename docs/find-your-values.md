@@ -38,6 +38,7 @@ Keep site values out of this repository. The [.gitignore](../.gitignore) file bl
 | `<CELL_ID>` | Cell identity that the AMF logs. It contains `<GNB_ID>` | none | The AMF log |
 | `<PULL_SECRET>`, `<REGISTRY>`, `<REGISTRY_USER>`, `<REGISTRY_PASSWORD>`, `<REGISTRY_EMAIL>` | Only for a private copy of the images: the pull secret name and the registry login | none | Your registry |
 | `<RU_MPLANE_IP>`, `<RU_USER>` | M-plane address and user of the RU | none | The RU manual or the RU vendor |
+| `<TX_GAIN_DB>` | TX gain of each RU carrier, in dB | none | The gain that your spectrum licence and RF setup allow. 24.0 dB was tested on the PR1450-78E in a shield box ([06](06-radio-unit.md)) |
 
 ## The VF address
 

@@ -106,7 +106,7 @@ sequenceDiagram
    kubectl get pods -n <NAMESPACE>
    ```
 
-Keep the namespace and the two NADs. The next deploy uses them again.
+Keep the namespace and the two NADs. The next deploy uses them again. `helm uninstall` does not stop the RU carriers. To stop the radio transmission, do step 7 of [06](06-radio-unit.md).
 
 ## 4. Check
 

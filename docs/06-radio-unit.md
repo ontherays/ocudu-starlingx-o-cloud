@@ -22,7 +22,7 @@ The two templates in [radio-unit](../radio-unit/README.md) hold the tested U-pla
 | `o-du-mac-address` | `du_mac_addr` | `<DU_MAC>` |
 | `vlan-id` | `vlan_tag_cp` and `vlan_tag_up` | `<VLAN_ID>` |
 | `center-of-channel-bandwidth` | `dl_arfcn` | 3750000000 Hz and ARFCN 650000 |
-| `gain` of the TX carriers | none | 24.0 dB (`TX_GAIN_DB` in the script) |
+| `gain` of the TX carriers | none | `<TX_GAIN_DB>`. 24.0 dB was tested on the PR1450-78E in a shield box |
 | `iq-bitwidth` 9, `BLOCK_FLOATING_POINT` | `compr_method_*: bfp`, `compr_bitwidth_*: 9` | 9-bit BFP |
 
 ## 3. Steps
@@ -37,7 +37,7 @@ The two templates in [radio-unit](../radio-unit/README.md) hold the tested U-pla
    show ptp-status
    ```
 
-2. Open [render-and-check.sh](../radio-unit/render-and-check.sh). Set `RU_MAC`, `DU_MAC` and `VLAN_ID` at its top. Set `TX_GAIN_DB` to a gain that your spectrum licence allows.
+2. Open [render-and-check.sh](../radio-unit/render-and-check.sh). Set `RU_MAC`, `DU_MAC`, `VLAN_ID` and `TX_GAIN_DB` at its top. `TX_GAIN_DB` has no default, and the script stops until you set it.
 3. If your RU is not the tested model, change the RU names in the script. These are the interface, processing element, endpoint and carrier names. Use the names that the RU manual or `get-config` gives.
 4. Fill the templates. Step 12 of [09](09-cluster-and-host-preparation.md) compares them with your values file later.
 
@@ -47,7 +47,9 @@ The two templates in [radio-unit](../radio-unit/README.md) hold the tested U-pla
    radio-unit/render-and-check.sh
    ```
 
-5. Send the two filled files to the RU. Type the commands at the `>` prompt of `netopeer2-cli`. The first connection asks you to accept the host key of the RU.
+> **Warning:** Step 5 sets each TX and RX carrier to `ACTIVE`, so the RU can start radio transmission. Before step 5, use a shield box or cabled RF, or have a licence for the band. Connect each antenna port of the RU to an antenna or a load.
+
+5. Send `interface-processing-element.xml` and `uplane-conf-100m-4x4.xml` to the RU. Type the commands at the `>` prompt of `netopeer2-cli`. The first connection asks you to accept the host key of the RU.
 
    ```text
    # On the M-plane host, in radio-unit/out.
@@ -70,6 +72,17 @@ The two templates in [radio-unit](../radio-unit/README.md) hold the tested U-pla
    > get --filter-xpath /o-ran-uplane-conf:user-plane-configuration/tx-array-carriers
    > get --filter-xpath /o-ran-uplane-conf:user-plane-configuration/rx-array-carriers
    > quit
+   ```
+
+7. Stop the radio transmission when the tests are complete. `helm uninstall` stops the gNB or the DU, but the RU carriers stay `ACTIVE`. Send `carrier-off.xml` to set them to `INACTIVE`. The tested system did not use this file.
+
+   ```text
+   # On the M-plane host, in radio-unit/out, in netopeer2-cli after the connect command of step 5.
+   # Expected: OK
+   > edit-config --target running --config=carrier-off.xml
+   # Expected: <active>INACTIVE</active> for each TX carrier and each RX carrier.
+   > get --filter-xpath /o-ran-uplane-conf:user-plane-configuration/tx-array-carriers
+   > get --filter-xpath /o-ran-uplane-conf:user-plane-configuration/rx-array-carriers
    ```
 
 ## 4. Check
