@@ -27,4 +27,4 @@ annotations:
   artifacthub.io/prerelease: "false"
 type: application
 version: 3.9.2
-appVersion: "26.04"
+appVersion: "26.10"

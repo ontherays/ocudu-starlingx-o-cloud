@@ -15,6 +15,8 @@ charts/ocudu-gnb, charts/ocudu-cu, charts/ocudu-du
   Changes in this repository:
   - initCommand: a value for the init process, default /usr/bin/catatonit -g --.
   - Image defaults: the public OCUDU images at OCUDU commit 690d1c25 (2026-11-13).
+  - image.pullPolicy IfNotPresent, because the image tag is pinned.
+  - appVersion "26.10" in Chart.yaml: the OCUDU release before commit 690d1c25.
   - sriovConfig.keepDuMac (ocudu-gnb, ocudu-du): keeps du_mac_addr of the
     configuration. The RU sends uplink frames to this MAC.
   - network.skipIpInjection (ocudu-gnb): keeps the addresses of the configuration.

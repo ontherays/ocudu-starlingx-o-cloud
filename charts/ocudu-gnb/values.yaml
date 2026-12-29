@@ -9,7 +9,7 @@ image:
   # -- Image repository.
   repository: registry.gitlab.com/ocudu/ocudu/images/gnb-dpdk
   # -- Image pull policy.
-  pullPolicy: Always
+  pullPolicy: IfNotPresent
   # -- Pinned image tag. Do not use a tag that ends in -latest.
   tag: ubuntu-24.04-avx2-20261113_690d1c25-stable
 
