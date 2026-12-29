@@ -8,3 +8,5 @@
 sim-values*
 !sim-values.example.*
 subscribers*.csv
+# Rendered radio-unit files hold site MAC addresses
+radio-unit/out/

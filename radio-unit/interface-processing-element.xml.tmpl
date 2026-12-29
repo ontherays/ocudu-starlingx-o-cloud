@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- RU interfaces (ietf-interfaces with o-ran-interfaces) and the processing element (o-ran-processing-element). -->
+<!-- The C-plane and U-plane frames use RU_MAC, DU_MAC and VLAN_ID. They must equal the gNB or DU values. -->
+<interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+  <interface>
+    <name><RU_PORT_INTERFACE></name>
+    <mac-address xmlns="urn:o-ran:interfaces:1.0"><RU_MAC></mac-address>
+  </interface>
+  <interface>
+    <name><RU_CUPLANE_INTERFACE></name>
+    <mac-address xmlns="urn:o-ran:interfaces:1.0"><RU_MAC></mac-address>
+    <vlan-id xmlns="urn:o-ran:interfaces:1.0"><VLAN_ID></vlan-id>
+  </interface>
+</interfaces>
+<processing-elements xmlns="urn:o-ran:processing-element:1.0">
+  <ru-elements>
+    <name><PE_NAME></name>
+    <transport-flow>
+      <interface-name><RU_CUPLANE_INTERFACE></interface-name>
+      <eth-flow>
+        <ru-mac-address><RU_MAC></ru-mac-address>
+        <vlan-id><VLAN_ID></vlan-id>
+        <o-du-mac-address><DU_MAC></o-du-mac-address>
+      </eth-flow>
+    </transport-flow>
+  </ru-elements>
+</processing-elements>
