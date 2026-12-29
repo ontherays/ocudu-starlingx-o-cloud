@@ -59,6 +59,7 @@ The guides use each term below with one meaning only.
 | RAN | Radio access network: the gNB, the CU, the DU and the RU |
 | RFC | A standard document of the IETF. RFC 5737 and RFC 7042 define the documentation address ranges |
 | RU | Radio unit, the O-RAN split 7.2x radio. The tested RU is a Pegatron PR1450-78E |
+| S-plane | Synchronization plane of the fronthaul. PTP carries it from the grandmaster to the fronthaul NIC and the RU |
 | SCS | Subcarrier spacing. The guides use 30 kHz |
 | SCTP | Stream Control Transmission Protocol. N2 uses it on port 38412 |
 | SHA-256 | The checksum that `sha256sum` prints |
@@ -72,6 +73,7 @@ The guides use each term below with one meaning only.
 | TX, RX | Transmit and receive |
 | UE | User equipment. In this guide, the phone |
 | UPF | User Plane Function of the 5G core. It ends N3 and holds the UE address pool |
+| Uu | The radio interface between the UE and the RU, in band n78 |
 | VFIO | The Linux driver framework that gives a VF to a DPDK program in user space (`vfio-pci`) |
 | VLAN | The IEEE 802.1Q tag of the fronthaul frames |
 | VM | Virtual machine |

@@ -14,35 +14,20 @@ Not included: a 5G core for production, a radio planning method, performance tun
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph KVM["KVM host"]
-        C0["controller-0 VM"]
-        C1["controller-1 VM"]
-        BR["stxbr1 OAM, stxbr2 management"]
-    end
-    subgraph W["worker-0, bare metal"]
-        POD["gNB pod, or CU pod and DU pod"]
-        VF["Intel E810 fronthaul VF"]
-    end
-    SW["Fronthaul switch"]
-    GM["PTP grandmaster"]
-    RU["Radio unit"]
-    MP["M-plane host"]
-    CORE["5G core host"]
-    UE["Phone with SIM"]
-    C0 --- BR
-    C1 --- BR
-    BR -- "PXE and management" --- W
-    POD --- VF
-    VF -- "C-plane and U-plane on the fronthaul VLAN" --- SW
-    W -- "PTP, untagged" --- SW
-    MP -- "M-plane, NETCONF" --- RU
-    GM --- SW
-    SW --- RU
-    POD -- "N2 and N3" --- CORE
-    RU -. "band n78" .- UE
-```
+![System architecture: UE, O-RU, fronthaul switch, StarlingX worker with the OCUDU DU and CU, and the 5G core, with their interfaces](docs/images/system-architecture.png)
+
+| Interface | Between | Purpose |
+|---|---|---|
+| Uu | UE and RU | Radio link in band n78 |
+| C-plane and U-plane | DU (or gNB) and RU, through the fronthaul switch | Control messages and radio data of the fronthaul, on the fronthaul VLAN |
+| S-plane | PTP grandmaster, fronthaul NIC and RU, through the fronthaul switch | One time base for the worker and the RU, with PTP |
+| M-plane | M-plane host and RU | NETCONF configuration of the RU ([06](docs/06-radio-unit.md)) |
+| F1 | DU and CU | Split between the DU and the CU. In the monolithic gNB, F1 stays inside the pod |
+| N2 | CU (or gNB) and AMF | NGAP signalling over SCTP port 38412 |
+| N3 | CU (or gNB) and UPF | User data, GTP-U over UDP port 2152 |
+| N6 | UPF and data network | UE traffic to the internet or to another data network |
+
+The editable source is [docs/images/system-architecture.pptx](docs/images/system-architecture.pptx).
 
 ## Requirements
 
