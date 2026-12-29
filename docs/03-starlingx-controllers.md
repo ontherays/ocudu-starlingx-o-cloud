@@ -81,7 +81,7 @@ The steps come from the StarlingX 11.0 page [Install StarlingX Kubernetes on Vir
 
    ```bash
    # On controller-0, as sysadmin.
-   # Expected: a table that shows the two NTP servers.
+   # Expected: no error message.
    system ntp-modify ntpservers=0.pool.ntp.org,1.pool.ntp.org
    ```
 
@@ -122,6 +122,16 @@ The steps come from the StarlingX 11.0 page [Install StarlingX Kubernetes on Vir
     # Unlock controller-1. It reboots and comes into service in 5 to 10 minutes.
     system host-unlock controller-1
     ```
+
+After controller-1 is in service, the `system` commands work only on the active controller. Log in at the OAM floating address 10.10.10.2, which always reaches the active controller.
+
+```bash
+# On the KVM host, or on another host in the OAM network.
+# Log in to the active controller. Expected: a password prompt, then the shell prompt of the active controller.
+ssh sysadmin@10.10.10.2
+```
+
+The next guides copy this repository and your private values files to controller-0. If controller-1 becomes the active controller, copy these files to controller-1 as well.
 
 This guide needs no storage backend, because the charts use hostPath volumes. The 11.0 page names host-based Ceph as optional. The [StarlingX 11.0 release notes](https://docs.starlingx.io/r/stx.11.0/releasenotes/index.html) deprecate host-based Ceph and make Rook Ceph mandatory for new deployments.
 
