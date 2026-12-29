@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Install as /etc/systemd/system/fh-vf-trust.service on the worker.
+[Unit]
+Description=Set trust on and spoof check off for the OCUDU fronthaul VF
+Wants=network-online.target
+After=network-online.target
+Before=kubelet.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=360
+ExecStart=/bin/bash /etc/ocudu/fh-vf-trust.sh
+
+[Install]
+WantedBy=multi-user.target

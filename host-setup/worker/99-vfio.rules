@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# Install as /etc/udev/rules.d/99-vfio.rules on the worker.
+# The gNB and the DU run as UID 1000 and must open the VFIO group devices.
+SUBSYSTEM=="vfio", MODE="0666"
