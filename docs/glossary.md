@@ -41,8 +41,10 @@ The guides use each term below with one meaning only.
 | NG Setup | The first N2 procedure between the gNB or the CU and the AMF |
 | NTP | Network Time Protocol. The controllers use it. The worker uses PTP |
 | NUMA | Non-uniform memory access. Each CPU socket is one NUMA node with its own memory and PCI devices |
+| O-Cloud | The O-RAN cloud platform that hosts the RAN functions. In this guide, it is the StarlingX cluster: two controllers and worker-0 |
 | OAM | Operations, administration and maintenance network of StarlingX |
 | OCUDU | The open-source gNB software that the container images run |
+| Open Fronthaul | The O-RAN fronthaul interface between the DU and the RU, split 7.2x. It has the C-plane, the U-plane, the S-plane and the M-plane |
 | PCI | Physical cell identity of the cell (`pci` in the gNB values) |
 | PCI address | The bus address of a PCI Express device, for example `0000:3b:02.0` |
 | PF, VF | Physical function and virtual function of an SR-IOV NIC |

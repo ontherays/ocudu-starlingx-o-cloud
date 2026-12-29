@@ -14,18 +14,20 @@ Not included: a 5G core for production, a radio planning method, performance tun
 
 ## Architecture
 
-![System architecture: UE, O-RU, fronthaul switch, StarlingX worker with the OCUDU DU and CU, and the 5G core, with their interfaces](docs/images/system-architecture.png)
+![System architecture: phone, RU, fronthaul switch, StarlingX worker-0 with the E810 NIC and the OCUDU DU and CU, and the 5G core, with their interfaces](docs/images/system-architecture.png)
+
+The picture shows logical links. In the tested setup, N2 and N3 use the management network of the worker.
 
 | Interface | Between | Purpose |
 |---|---|---|
-| Uu | UE and RU | Radio link in band n78 |
+| Uu | Phone and RU | Radio link in band n78 |
 | C-plane and U-plane | DU (or gNB) and RU, through the fronthaul switch | Control messages and radio data of the fronthaul, on the fronthaul VLAN |
 | S-plane | PTP grandmaster, fronthaul NIC and RU, through the fronthaul switch | One time base for the worker and the RU, with PTP |
 | M-plane | M-plane host and RU | NETCONF configuration of the RU ([06](docs/06-radio-unit.md)) |
 | F1 | DU and CU | Split between the DU and the CU. In the monolithic gNB, F1 stays inside the pod |
 | N2 | CU (or gNB) and AMF | NGAP signalling over SCTP port 38412 |
 | N3 | CU (or gNB) and UPF | User data, GTP-U over UDP port 2152 |
-| N6 | UPF and data network | UE traffic to the internet or to another data network |
+| N6 | UPF and data network | Phone traffic to the internet or to another data network |
 
 The editable source is [docs/images/system-architecture.pptx](docs/images/system-architecture.pptx).
 
