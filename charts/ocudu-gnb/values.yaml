@@ -52,8 +52,9 @@ podDisruptionBudget:
 podAnnotations:
   k8s.v1.cni.cncf.io/networks: '[{"name":"ocudu-core-net","ips":["<GNB_CORE_IP>/<CORE_PREFIX_LEN>"]}]'
 
-# -- Extra labels on the Deployment and the pod.
-extraLabels: {}
+# -- Extra labels on the Deployment and the pod. StarlingX recreates SR-IOV pods with this label after a reboot.
+extraLabels:
+  restart-on-reboot: "true"
 
 # -- Update strategy. Recreate stops the old pod before the new pod starts.
 deploymentStrategy:

@@ -23,6 +23,8 @@ charts/ocudu-gnb, charts/ocudu-cu, charts/ocudu-du
   - Entrypoints: no log folder for log.filename stdout or stderr, and the log
     folder is escaped in the sed expression.
   - Size limits on the emptyDir volumes.
+  - ocudu-gnb and ocudu-du: the pod label restart-on-reboot "true", which
+    StarlingX 11.0 requires on pods with SR-IOV interfaces.
   - Optional O1 additions in the ocudu-gnb and ocudu-du templates. They are
     disabled by default.
   - values.yaml: site values replaced by placeholders, comments shortened.
