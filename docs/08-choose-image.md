@@ -21,7 +21,7 @@ Each image has a tag for each CPU instruction level. The charts use the tag `ubu
 | `ubuntu-24.04-avx2-20261113_690d1c25-stable` | avx2 |
 | `ubuntu-24.04-avx512-20261113_690d1c25-stable` | avx512f |
 
-The OCUDU registry has no `latest` tag for these images. Builds from 2026-12-09 on changed the PRACH checks. The values of this repository were not tested with those builds.
+Do not use a tag that ends in `-latest`. The upstream chart defaults use `ubuntu-24.04-<variant>-latest`, and this tag moves with each nightly build. Builds from 2026-12-09 on changed the PRACH checks. The values of this repository were not tested with those builds.
 
 ## 3. Steps
 
