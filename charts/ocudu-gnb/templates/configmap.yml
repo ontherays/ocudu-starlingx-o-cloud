@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright (C) 2021-2026 Software Radio Systems Limited
+# SPDX-License-Identifier: BSD-3-Clause-Open-MPI
+
+{{- if .Values.o1.enable_ocudu_o1 }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ocudu-gnb.o1ConfigmapName" . }}
+data:
+  {{- .Values.o1Config | toYaml | nindent 2 }}
+  {{- with (.Values.o1.o1Adapter).siteConfig }}
+  gnb-site.yaml: |
+    {%- set site = {{ toJson . }} -%}
+    {{- $.Files.Get "resources/gnb-site.yaml.j2" | nindent 4 }}
+  {{- end }}
+{{- else }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ocudu-gnb.mainConfigmapName" . }}
+data:
+  {{- .Values.config | toYaml | nindent 2 }}
+{{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ocudu-gnb.entrypointConfigmapName" . }}
+data:
+  entrypoint-ocudu-gnb.sh: {{ tpl (.Files.Get "resources/entrypoint.sh") . | quote | default 000 }}

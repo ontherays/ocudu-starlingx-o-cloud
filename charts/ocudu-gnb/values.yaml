@@ -1,0 +1,387 @@
+# SPDX-FileCopyrightText: Copyright (C) 2021-2026 Software Radio Systems Limited
+# SPDX-License-Identifier: BSD-3-Clause-Open-MPI
+
+# -- Number of pods. Keep 1, because the workload is stateful.
+replicaCount: 1
+
+# -- Container image.
+image:
+  # -- Image repository.
+  repository: registry.gitlab.com/ocudu/ocudu/images/gnb-dpdk
+  # -- Image pull policy.
+  pullPolicy: Always
+  # -- Pinned image tag. Do not use a tag that ends in -latest.
+  tag: ubuntu-24.04-avx2-20261113_690d1c25-stable
+
+# -- Pull secrets. The public images need none.
+imagePullSecrets: []
+
+# -- Override of the chart name.
+nameOverride: ''
+
+# -- Override of the full name of the resources.
+fullnameOverride: ''
+
+# -- Name overrides of the ConfigMaps.
+configmap:
+  main:
+    nameOverride: ''
+  o1:
+    nameOverride: ''
+  entrypoint:
+    nameOverride: ''
+
+# -- Service account of the pod. The chart creates it.
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ''
+
+# -- Role and RoleBinding of the service account.
+rbac:
+  create: true
+  extraRules: []
+
+# -- Pod disruption budget.
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 0
+  unhealthyPodEvictionPolicy: AlwaysAllow
+
+# -- Pod annotations. The Multus annotation attaches the pod networks.
+podAnnotations:
+  k8s.v1.cni.cncf.io/networks: '[{"name":"ocudu-core-net","ips":["<GNB_CORE_IP>/<CORE_PREFIX_LEN>"]}]'
+
+# -- Extra labels on the Deployment and the pod.
+extraLabels: {}
+
+# -- Update strategy. Recreate stops the old pod before the new pod starts.
+deploymentStrategy:
+  type: Recreate
+
+# -- Pod security context.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+# -- Init process that runs as PID 1 and starts the entrypoint script.
+initCommand:
+  - /usr/bin/catatonit
+  - -g
+  - --
+
+# -- Container security context.
+securityContext:
+  allowPrivilegeEscalation: true
+  privileged: true
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - SYS_NICE
+      - NET_ADMIN
+
+# -- Liveness probe. It checks that the process runs.
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 90
+  periodSeconds: 30
+  timeoutSeconds: 1
+  failureThreshold: 3
+  successThreshold: 1
+
+# -- Readiness probe. It checks that the process runs.
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 15
+  periodSeconds: 5
+  timeoutSeconds: 1
+  failureThreshold: 30
+  successThreshold: 1
+
+# -- Pod network mode.
+network:
+  # -- Use the host network. Keep false.
+  hostNetwork: false
+  # -- Keep the addresses of the configuration. Do not insert the pod IP.
+  skipIpInjection: true
+
+# -- CPU, memory, hugepages and the fronthaul VF of the container.
+resources:
+  limits:
+    ephemeral-storage: 2Gi
+    intel.com/pci_sriov_net_fronthaul: '1'
+    windriver.com/isolcpus: '15'
+    memory: 16Gi
+    hugepages-1Gi: 10Gi
+  requests:
+    ephemeral-storage: 1Gi
+    intel.com/pci_sriov_net_fronthaul: '1'
+    windriver.com/isolcpus: '15'
+    memory: 16Gi
+    hugepages-1Gi: 10Gi
+
+# -- Worker that runs the pod.
+nodeSelector:
+  kubernetes.io/hostname: <WORKER>
+
+# -- Tolerations for worker taints.
+tolerations: []
+
+# -- Affinity rules.
+affinity: {}
+
+# -- Metrics service. Off by default.
+metricsService:
+  enabled: false
+  powercap:
+    enabled: true
+  type: ClusterIP
+  loadBalancerIP: ''
+  loadBalancerClass: ''
+  externalTrafficPolicy: Cluster
+  sessionAffinity: None
+  nodePort: ''
+  port: 8001
+  targetPort: 8001
+  sidecar:
+    enabled: false
+
+# -- N2 and N3 services. Off, because the pod uses the Multus core network.
+service:
+  enabled: false
+  type: LoadBalancer
+  loadBalancerIP: ''
+  loadBalancerClass: ''
+  externalTrafficPolicy: Cluster
+  sessionAffinity: None
+  ports:
+    n2:
+      enabled: false
+      port: 38412
+      targetPort: 38412
+      protocol: SCTP
+      nodePort: ''
+    n3:
+      enabled: false
+      port: 2152
+      targetPort: 2152
+      protocol: UDP
+      nodePort: ''
+
+# -- Host folder for logs. The folder must be writable for UID 1000.
+persistence:
+  enabled: true
+  type: hostPath
+  pvc:
+    storageClassName: ''
+    accessMode: ReadWriteOnce
+    size: 10Gi
+  hostPath:
+    path: /mnt/gnb-runtime
+    type: DirectoryOrCreate
+  mountPath: /tmp
+  preserveOldLogs: true
+
+# -- O1 management interface. Keep it disabled.
+o1:
+  enable_ocudu_o1: false
+  ves:
+    scheme: https
+  netconfServer:
+    tls:
+      enabled: false
+      certSecret: ''
+      tlsNodePort: ''
+  o1Adapter:
+    siteConfig: {}
+
+# -- SR-IOV fronthaul VF.
+sriovConfig:
+  # -- Use a VF from the SR-IOV device plugin.
+  enabled: true
+  # -- Device plugin resource of the fronthaul VF.
+  extendedResourceName: intel.com/pci_sriov_net_fronthaul
+  # -- Keep du_mac_addr of the configuration. The RU sends uplink to this MAC.
+  keepDuMac: true
+
+# -- Network policy. Off by default.
+networkPolicy:
+  enabled: false
+  ingress:
+    fiveGCore:
+      enabled: true
+      from:
+        - podSelector:
+            matchLabels:
+              app: open5gs
+        - ipBlock:
+            cidr: 10.0.0.0/8
+    monitoring:
+      enabled: true
+      from:
+        - namespaceSelector:
+            matchLabels:
+              name: monitoring
+        - podSelector:
+            matchLabels:
+              app: telegraf
+    management:
+      enabled: false
+      from:
+        - namespaceSelector:
+            matchLabels:
+              name: management
+        - podSelector:
+            matchLabels:
+              app: onap-smo
+    custom: []
+  egress:
+    fiveGCore:
+      enabled: true
+      to:
+        - podSelector:
+            matchLabels:
+              app: open5gs
+        - ipBlock:
+            cidr: 10.0.0.0/8
+    monitoring:
+      enabled: true
+      to:
+        - namespaceSelector:
+            matchLabels:
+              name: monitoring
+        - podSelector:
+            matchLabels:
+              app: influxdb
+    custom: []
+
+# -- OCUDU configuration file.
+config:
+  gnb-config.yml: |-
+    gnb_id: <GNB_ID>
+    hal:
+      # The entrypoint replaces the CPU list after @. Set -a to the fronthaul VF.
+      eal_args: "--lcores (0-13)@(3,5,7,9,11,13,15,17,19,21,23,25,27,29,31) -a <VF_PCI_ADDRESS> --file-prefix=gnb --log-level=lib.eal:error --log-level=pmd:error"
+    expert_execution:
+      affinities:
+        main_pool_pinning: mask
+        ofh:
+          # Use one of the isolated CPUs that the pod gets.
+          timing_cpu: "<TIMING_CPU>"
+      threads:
+        main_pool:
+          nof_threads: 13
+          task_queue_size: 2048
+          backoff_period: 10
+    cu_cp:
+      amf:
+        addr: <AMF_IP>
+        bind_addr: <GNB_CORE_IP>
+        port: 38412
+        supported_tracking_areas:
+          - tac: 1
+            plmn_list:
+              - plmn: "00101"
+                tai_slice_support_list:
+                  - sst: 1
+
+    ru_ofh:
+      t1a_max_cp_dl: 470
+      t1a_min_cp_dl: 285
+      t1a_max_cp_ul: 429
+      t1a_min_cp_ul: 285
+      t1a_max_up: 350
+      t1a_min_up: 125
+      ta4_max: 180
+      ta4_min: 110
+      is_prach_cp_enabled: true
+
+      compr_method_ul: bfp
+      compr_bitwidth_ul: 9
+      compr_method_dl: bfp
+      compr_bitwidth_dl: 9
+      compr_method_prach: bfp
+      compr_bitwidth_prach: 9
+      enable_ul_static_compr_hdr: true
+      enable_dl_static_compr_hdr: true
+      ru_reference_level_dBFS: -20
+      subcarrier_rms_backoff_dB: 0
+      cells:
+        - network_interface: <VF_PCI_ADDRESS>
+          ru_mac_addr: <RU_MAC>
+          # Use the DU MAC that the RU is configured with.
+          du_mac_addr: <DU_MAC>
+          vlan_tag_cp: <VLAN_ID>
+          vlan_tag_up: <VLAN_ID>
+          enable_promiscuous: true
+          check_link_status: false
+          prach_port_id: [4, 5, 6, 7]
+          dl_port_id: [0, 1, 2, 3]
+          ul_port_id: [0, 1, 2, 3]
+
+    cell_cfg:
+      dl_arfcn: 650000
+      band: 78
+      channel_bandwidth_MHz: 100
+      common_scs: 30
+      plmn: "00101"
+      tac: 1
+      pci: 1
+      nof_antennas_dl: 4
+      nof_antennas_ul: 4
+      prach:
+        prach_config_index: 148
+        prach_root_sequence_index: 65
+        zero_correlation_zone: 0
+        prach_frequency_start: 12
+
+      ssb:
+        ssb_block_power_dbm: -24
+
+      pdsch:
+        mcs_table: qam256
+        min_ue_mcs: 0
+        max_ue_mcs: 27
+        olla_cqi_inc_step: 0.1
+        olla_target_bler: 0.1
+        olla_max_cqi_offset: 4
+        max_rank: 4
+
+      pusch:
+        mcs_table: qam64
+        min_ue_mcs: 0
+        max_ue_mcs: 24
+
+      tdd_ul_dl_cfg:
+        dl_ul_tx_period: 10
+        nof_dl_slots: 7
+        nof_dl_symbols: 6
+        nof_ul_slots: 2
+        nof_ul_symbols: 4
+
+    log:
+      filename: stdout
+      all_level: warning
+      rrc_level: warning
+      mac_level: warning
+      ngap_level: warning
+      f1ap_level: warning
+      e1ap_level: warning
+
+    pcap:
+      mac_enable: false
+      mac_filename: /tmp/gnb_mac.pcap
+      ngap_enable: false
+      ngap_filename: /tmp/gnb_ngap.pcap
+
+    metrics:
+      autostart_stdout_metrics: true
+      enable_json: false
+
+    remote_control:
+      bind_addr: 0.0.0.0
+      enabled: false
+      port: 8001
