@@ -1,0 +1,34 @@
+OCUDU-starling-O-cloud
+Copyright 2026 The OCUDU-starling-O-cloud authors
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+The folder charts/ is an exception. It has its own licence, as given below.
+
+charts/ocudu-gnb, charts/ocudu-cu, charts/ocudu-du
+  Origin: the OCUDU Helm charts project,
+  https://gitlab.com/ocudu/ocudu_elements/ocudu_helm
+  Base commit: 0f70d17ff4488a5321f5a539b85fa14d9580e822 (2026-07-15)
+  Copyright 2021-2026 Software Radio Systems Limited
+  Licence: BSD-3-Clause-Open-MPI (see LICENSES/BSD-3-Clause-Open-MPI.txt
+  and charts/COPYRIGHT)
+
+  Changes in this repository:
+  - initCommand: a value for the init process, default /usr/bin/catatonit -g --.
+  - Image defaults: the public OCUDU images at OCUDU commit 690d1c25 (2026-11-13).
+  - sriovConfig.keepDuMac (ocudu-gnb, ocudu-du): keeps du_mac_addr of the
+    configuration. The RU sends uplink frames to this MAC.
+  - network.skipIpInjection (ocudu-gnb): keeps the addresses of the configuration.
+  - ocudu-cu entrypoint: does not insert the pod IP into the configuration.
+  - ocudu-du entrypoint: accepts network_interface in list syntax.
+  - Entrypoints: no log folder for log.filename stdout or stderr, and the log
+    folder is escaped in the sed expression.
+  - Size limits on the emptyDir volumes.
+  - Optional O1 additions in the ocudu-gnb and ocudu-du templates. They are
+    disabled by default.
+  - values.yaml: site values replaced by placeholders, comments shortened.
+  - Removed: O1-only files, CI files, the chart README files and the chart
+    icon link, which returns HTTP 404.
+  - Punctuation: em dashes replaced in comments and changelogs.
+
+OCUDU, the gNB software in the container images, is a project of
+Software Radio Systems Limited: https://gitlab.com/ocudu/ocudu
