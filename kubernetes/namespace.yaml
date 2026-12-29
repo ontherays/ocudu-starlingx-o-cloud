@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Namespace for the OCUDU pods.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: <NAMESPACE>
+  labels:
+    # The gNB pod is privileged. Pod Security Admission must allow it.
+    pod-security.kubernetes.io/enforce: privileged

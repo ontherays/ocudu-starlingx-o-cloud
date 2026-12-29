@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# Core network (N2 and N3): a macvlan interface on the worker NIC that reaches the 5G core.
+# The pod address comes from the "ips" field of the pod annotation.
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: ocudu-core-net
+  namespace: <NAMESPACE>
+spec:
+  # If the AMF is in another subnet, add this to "ipam": "routes":[{"dst":"<AMF_SUBNET>","gw":"<CORE_GATEWAY_IP>"}]
+  config: '{ "cniVersion":"0.3.1", "type":"macvlan", "master":"<CORE_NIC>", "mode":"bridge", "ipam":{ "type":"static" } }'
