@@ -11,3 +11,15 @@ path = "charts/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "Copyright (C) 2021-2026 Software Radio Systems Limited"
 SPDX-License-Identifier = "BSD-3-Clause-Open-MPI"
+
+[[annotations]]
+path = ["charts/README.md", "charts/ocudu-gnb/README.md", "charts/ocudu-cu/README.md", "charts/ocudu-du/README.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The OCUDU-starling-O-cloud authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "open5gs/all_open5gs.yaml"
+precedence = "override"
+SPDX-FileCopyrightText = "Sukchan Lee and the Open5GS contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

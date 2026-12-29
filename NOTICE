@@ -28,9 +28,23 @@ charts/ocudu-gnb, charts/ocudu-cu, charts/ocudu-du
   - Optional O1 additions in the ocudu-gnb and ocudu-du templates. They are
     disabled by default.
   - values.yaml: site values replaced by placeholders, comments shortened.
-  - Removed: O1-only files, CI files, the chart README files and the chart
-    icon link, which returns HTTP 404.
+  - Removed: O1-only files, CI files, the chart README files, the docs folder
+    of ocudu-gnb and the chart icon link, which returns HTTP 404. The link to
+    docs/security.md in the ocudu-gnb changelog points to the origin.
   - Punctuation: em dashes replaced in comments and changelogs.
+  - New: a README.md file in charts/ and in each chart folder, written for this
+    repository. These files are under the Apache License, Version 2.0.
+
+open5gs/all_open5gs.yaml
+  Origin: configs/sample.yaml.in of Open5GS v2.8.0, https://github.com/open5gs/open5gs
+  Copyright Sukchan Lee and the Open5GS contributors
+  Licence: AGPL-3.0-or-later (see LICENSES/AGPL-3.0-or-later.txt)
+
+  Changes in this repository:
+  - Removed: the test block, the 4G functions (mme, sgwc, sgwu, hss, pcrf),
+    the IPv6 UE subnet and the IPv6 DNS servers.
+  - PLMN 001/01. N2 and N3 on the example address 192.0.2.10.
+  - Build paths replaced by the install paths under /usr/local.
 
 OCUDU, the gNB software in the container images, is a project of
 Software Radio Systems Limited: https://gitlab.com/ocudu/ocudu

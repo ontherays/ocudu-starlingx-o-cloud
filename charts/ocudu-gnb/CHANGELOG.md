@@ -121,7 +121,7 @@
   - `allowPrivilegeEscalation: true` (required for file caps to take effect on execve).
   - **Requires image with** `setcap cap_sys_nice,cap_ipc_lock+ep /usr/local/bin/gnb` and libraries findable via `ld.so.conf` (not only `LD_LIBRARY_PATH`).
   - **Requires node containerd with** `device_ownership_from_security_context = true`.
-  - See [docs/security.md](docs/security.md) for the full prerequisite discussion.
+  - See [docs/security.md](https://gitlab.com/ocudu/ocudu_elements/ocudu_helm/-/blob/0f70d17ff4488a5321f5a539b85fa14d9580e822/charts/ocudu-gnb/docs/security.md) for the full prerequisite discussion.
 - **values-o1.yaml**: mirrors the same securityContext + podSecurityContext defaults.
 - **entrypoint.sh**: `exec gnb -c <cfg>` so gNB becomes the container's PID 1.
   - Fixes CNTi `single_process_type` (previously the process tree was `bash -> gnb -> (optional tee)` i.e. multiple process types).
