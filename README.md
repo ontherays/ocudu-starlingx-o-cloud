@@ -59,6 +59,8 @@ This guide is for StarlingX 11.0 and follows the 11.0 documentation, but the tes
 
 On 2026-12-29, the tested system ran the charts of this repository with the public images, tag `ubuntu-24.04-avx2-20261113_690d1c25-stable`, on StarlingX 10.0. It ran each deployment one time: the monolithic gNB (`gnb-dpdk`), and the CU and DU pair (`cu`, `du-dpdk`). In both runs, the phone attached, `ping` had 0% packet loss, and `iperf3` ended with `iperf Done.` in both directions.
 
+The ping and iperf3 results are in [test results](docs/test-results.md).
+
 ## Install order
 
 | Guide | Goal | End check |
@@ -99,7 +101,7 @@ helm upgrade --install ocudu-gnb charts/ocudu-gnb -n <NAMESPACE> -f gnb-values-p
 
 | Path | Content |
 |---|---|
-| [docs/](docs/01-hardware-and-bios.md) | The guides above, and [find-your-values](docs/find-your-values.md), [troubleshooting](docs/troubleshooting.md), [recovery after a reboot](docs/recovery-after-reboot.md), [glossary](docs/glossary.md) |
+| [docs/](docs/01-hardware-and-bios.md) | The guides above, and [find-your-values](docs/find-your-values.md), [troubleshooting](docs/troubleshooting.md), [recovery after a reboot](docs/recovery-after-reboot.md), [test results](docs/test-results.md), [glossary](docs/glossary.md) |
 | [charts/](charts/README.md) | [ocudu-gnb](charts/ocudu-gnb/README.md), [ocudu-cu](charts/ocudu-cu/README.md), [ocudu-du](charts/ocudu-du/README.md). Upstream changelogs: [gnb](charts/ocudu-gnb/CHANGELOG.md), [cu](charts/ocudu-cu/CHANGELOG.md), [du](charts/ocudu-du/CHANGELOG.md) |
 | [host-setup/](host-setup/README.md) | Scripts and units for the KVM host, the controller and the worker |
 | [kubernetes/](kubernetes/README.md) | The namespace and the two NADs |

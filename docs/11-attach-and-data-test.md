@@ -94,6 +94,8 @@ The test passes when all of these are true:
 - `ping` shows 0% packet loss.
 - `iperf3` ends with `iperf Done.` for the downlink and for the uplink.
 
+The results of the tested system are in [test results](test-results.md), for information only.
+
 ## 5. If it fails
 
 | Symptom | First check | Details |
